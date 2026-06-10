@@ -768,7 +768,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('
 // ============ Inline content editor (옵션: ?edit=1) ============
 (function(){
   const LS='quedot-careers:content:v1', PREV=LS+':prev';
-  const EDIT=new URLSearchParams(location.search).get('edit')==='1';
+  // 편집 모드는 내 컴퓨터(localhost/파일)에서만 — 라이브 사이트에선 ?edit=1 무시
+  const isLocal = location.protocol==='file:' || location.hostname===''
+    || location.hostname==='localhost' || location.hostname==='127.0.0.1' || location.hostname==='::1';
+  const EDIT = isLocal && new URLSearchParams(location.search).get('edit')==='1';
   const jobsOverrides={};
   const LINK_KEYS=['apply','consult','email','site','instagram'];
   const LINK_LABELS={apply:'지원 폼',consult:'상담 예약',email:'이메일(mailto:)',site:'공식 사이트',instagram:'인스타그램'};
