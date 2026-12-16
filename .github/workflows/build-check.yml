@@ -1,0 +1,25 @@
+# 문구(content.json)나 index.html 을 고치고 빌드를 빼먹으면 실패로 알려 준다.
+# 배포를 막지는 않는다. GitHub Pages 는 main 에 올라온 파일을 이 검사와 상관없이 배포한다.
+name: 빌드 확인
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-check:
+    name: 빌드 누락 확인
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: 생성된 파일이 최신인지 확인
+        run: |
+          node scripts/build.mjs --check || {
+            echo "::error::빌드가 빠졌거나 실패했습니다. 로컬에서 node scripts/build.mjs 를 실행하고 바뀐 파일을 함께 올려 주세요."
+            exit 1
+          }

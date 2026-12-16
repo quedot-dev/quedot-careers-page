@@ -10,6 +10,7 @@ https://careers.quedot.kr — GitHub Pages 가 `main` 브랜치를 그대로 배
 
 2번을 빼먹어도 방문자 화면에는 새 문구가 보이지만, 검색엔진과 카카오톡 미리보기는 옛 문구를 읽는다.
 최신 상태인지는 `node scripts/build.mjs --check` 로 확인한다.
+PR 과 `main` 푸시 때 GitHub Actions 의 "빌드 확인" 이 같은 검사를 돌린다. 실패하면 2번을 실행하고 바뀐 파일을 올린다. 배포를 막지는 않는다.
 
 `jobs/` 아래 파일과 `404.html` 은 생성된 파일이라 직접 고치지 않는다. `index.html` 의 `ld-page`(직무 목록 구조화 데이터)와 연혁의 `datetime` 도 빌드가 채운다. 틀은 `scripts/build.mjs`, 직무 내용은 `index.html` 의 `JOBS` 에 있다.
 
